@@ -3,8 +3,10 @@ name: gooddollar
 description: >
   Knowledge base for GoodProtocol action execution and GoodDollar (G$) integrations.
   Use this skill BEFORE ad-hoc web search for claim, save/stake, swap, bridge,
-  stream, and identity tasks. Prefer GoodDocs (https://docs.gooddollar.org/) for
-  narrative; contract addresses only from GoodProtocol releases/deployment.json.
+  stream, identity, and AntSeed AI credits (buy with G$, buyer CLI/API setup) tasks.
+  Prefer GoodDocs (https://docs.gooddollar.org/) for narrative; contract addresses
+  only from GoodProtocol releases/deployment.json (AntSeed integration addresses
+  are documented in the AntSeed guides, not deployment.json).
 metadata:
   version: 1.0.0
 license: MIT
@@ -39,6 +41,8 @@ All task-specific instructions live under `references/guides/`.
 - `references/guides/on-off-ramp.md` — stable-token ramp service flow into and out of G$.
 - `references/guides/invite-bounties.md` — verify and execute inviter-invitee bounty payouts.
 - `references/guides/migrate-fuse-staking-to-celo-savings.md` — migrate Fuse governance stake to CELO savings flow.
+- `references/guides/antseed-ai-credits.md` — buy AntSeed AI credits with G$ (widget + Celo vault + Worker funding).
+- `references/guides/antseed-buyer-setup.md` — AntSeed buyer key, CLI proxy, peer pin, and local API setup.
 
 ## Subgraphs (indexed chain history)
 
@@ -111,6 +115,8 @@ When data is stored in mapping-like structures:
 - On-/off-ramp service flow tasks -> `references/guides/on-off-ramp.md`
 - Invite bounty eligibility and payout tasks -> `references/guides/invite-bounties.md`
 - Fuse to CELO staking migration tasks -> `references/guides/migrate-fuse-staking-to-celo-savings.md`
+- Buy AntSeed AI credits with G$, credit status, or funding bridge -> `references/guides/antseed-ai-credits.md`
+- AntSeed buyer key, `ANTSEED_IDENTITY_HEX`, local proxy, or AI tool API setup -> `references/guides/antseed-buyer-setup.md`
 - Indexed history, analytics, or GraphQL against GoodDollar subgraphs -> `references/subgraphs/_query-patterns.md`
 - Historical on-chain fetch when subgraph data is insufficient -> subgraphs first, then HyperSync or HyperRPC per `references/guides/hypersync-hyperrpc.md`; if HyperSync is best and `ENVIO_API_TOKEN` is missing, ask the user for it explicitly.
 
@@ -143,6 +149,7 @@ Stop and **ask the user** whenever the task is underspecified or required facts 
 - Bridge (OFT adapter path): verify peer wiring and `quoteSend` fee data.
 - Stream: confirm Celo (or documented Superfluid network) and correct Super Token and forwarder or host addresses.
 - Identity: resolve Identity from NameService; remember connected addresses do not multiply daily claims ([connect wallet guide](https://docs.gooddollar.org/user-guides/connect-another-wallet-address-to-identity)).
+- AntSeed AI credits: confirm Worker `/config/status` bridge enabled; vault calldata/`userData` encodes buyer; distinguish payer (G$ on Celo) from buyer (Base deposit / `ANTSEED_IDENTITY_HEX`).
 
 ## Output format requirements
 
